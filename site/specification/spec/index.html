@@ -1,0 +1,1781 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ame.run/specification/spec/">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../grammar/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Ame Specification - Ame Programming Language</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Ame Programming Language" class="md-header__button md-logo" aria-label="Ame Programming Language" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ame Programming Language
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ame Specification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Ame Programming Language" class="md-nav__button md-logo" aria-label="Ame Programming Language" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ame Programming Language
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Specification
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Specification
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ame Specification
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ame Specification
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lexical-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lexical Structure
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lexical Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Source Encoding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#character-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Character Set
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#letters-and-digits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Letters and Digits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#line-terminators" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Line Terminators
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#white-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        White Space
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comments
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doc-comment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Doc Comment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Identifiers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keywords" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keywords
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operators-and-punctuation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operators and Punctuation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Literals
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Literals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integer-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Integer Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#floating-point-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Floating-Point Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#byte-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Byte Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#char-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Char Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#string-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        String Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bool Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unit-literal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Unit Literal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Variables
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#immutable-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Immutable Variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mutable-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mutable Variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Constants
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atomic-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Atomic Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#product-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Product Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sum-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sum Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collection-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Collection Types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collection Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#array-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Array Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Map Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generic-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Generic Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grammar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Grammar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lexical-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lexical Structure
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lexical Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Source Encoding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#character-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Character Set
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#letters-and-digits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Letters and Digits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#line-terminators" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Line Terminators
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#white-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        White Space
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comments
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doc-comment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Doc Comment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Identifiers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keywords" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keywords
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operators-and-punctuation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operators and Punctuation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Literals
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Literals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integer-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Integer Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#floating-point-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Floating-Point Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#byte-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Byte Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#char-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Char Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#string-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        String Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bool Literals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unit-literal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Unit Literal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Variables
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#immutable-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Immutable Variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mutable-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mutable Variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Constants
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atomic-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Atomic Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#product-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Product Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sum-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sum Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collection-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Collection Types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collection Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#array-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Array Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Map Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generic-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Generic Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Specification
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+  <h1>Ame Specification</h1>
+
+<h2 id="notation">Notation<a class="headerlink" href="#notation" title="Permanent link">&para;</a></h2>
+<p>Ame’s grammar is described using the standard ISO Extended Backus-Naur (EBNF) form.</p>
+<table>
+<thead>
+<tr>
+<th>Construct</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td><code>underscore = "_" ;</code></td>
+<td>A rule definition</td>
+</tr>
+<tr>
+<td><code>" " (space)</code></td>
+<td><code>let identifier = expression ;</code></td>
+<td>Concatenation between two items</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td><code>"True" | "False"</code></td>
+<td>Alternate choice</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td><code>space = " " ;</code></td>
+<td>A termination</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[ parameter_list ]</code></td>
+<td>An optional item</td>
+</tr>
+<tr>
+<td><code>{}</code></td>
+<td><code>{ item }</code></td>
+<td>Zero or more repetitions</td>
+</tr>
+<tr>
+<td><code>,{}</code></td>
+<td><code>expr { "," expr }</code></td>
+<td>One or more repetitions</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td><code>("e" | "E")</code></td>
+<td>Groups items together</td>
+</tr>
+<tr>
+<td><code>"..."</code></td>
+<td><code>"a"</code></td>
+<td>A termination literal</td>
+</tr>
+<tr>
+<td><code>a-b</code></td>
+<td><code>unicode_scalar - ( "'" | "\" | "\n" | "\r"  | "u")</code></td>
+<td>An exception that matches a excluding strings that match b</td>
+</tr>
+<tr>
+<td><code>a...b</code></td>
+<td><code>"a" ... "z"</code></td>
+<td>A special sequence from a to b</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lexical-structure">Lexical Structure<a class="headerlink" href="#lexical-structure" title="Permanent link">&para;</a></h2>
+<h3 id="source-encoding">Source Encoding<a class="headerlink" href="#source-encoding" title="Permanent link">&para;</a></h3>
+<p>An Ame program consists of one or more modules. Every source file defines a single module, and is interpreted as a sequence of Unicode characters encoded in UTF-8. </p>
+<p>Comments, character and string literals may contain input outside of the ASCII subset. Syntax, keywords, operators and identifiers are formed from the ASCII subset (U+0000 - U+007F) of Unicode. The resulting sequence of characters is then converted into tokens.</p>
+<h3 id="character-set">Character Set<a class="headerlink" href="#character-set" title="Permanent link">&para;</a></h3>
+<p>The following rules denote individual characters and classes of characters:</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">newline </span><span class="o">=</span> <span class="cm">(* the code point U+000A *)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">unicode_char </span><span class="err">=</span> <span class="cm">(* any code point except for newline *)</span>
+</span></code></pre></div>
+<p>Note that unicode_char may only appear within comments and within character and string literals. In every other position the source text is restricted to the ASCII subset.</p>
+<h3 id="letters-and-digits">Letters and Digits<a class="headerlink" href="#letters-and-digits" title="Permanent link">&para;</a></h3>
+<p>The following rules denote the letters and digits used to form tokens in the language:</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">alpha </span><span class="o">=</span> <span class="s2">"a"</span> <span class="p">.</span><span class="err">..</span> <span class="err">"</span><span class="k">z</span><span class="err">"</span> <span class="err">|</span> <span class="err">"</span><span class="k">A</span><span class="err">"</span> <span class="err">...</span> <span class="err">"</span><span class="k">Z</span><span class="err">"</span> <span class="err">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">digit </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">.</span><span class="err">..</span> <span class="err">"9";</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">alnum </span><span class="o">=</span> <span class="k">digit </span><span class="p">|</span> <span class="k">alpha</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">hex_digit </span><span class="err">=</span> <span class="k">digit </span><span class="p">|</span> <span class="s2">"a"</span> <span class="p">.</span><span class="err">..</span> <span class="err">"</span><span class="k">f</span><span class="err">"</span> <span class="err">|</span> <span class="err">"</span><span class="k">A</span><span class="err">"</span> <span class="err">...</span> <span class="err">"</span><span class="k">F</span><span class="err">"</span> <span class="err">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">binary_digit </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">|</span> <span class="s2">"1"</span> <span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">octal_digit </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">.</span><span class="err">..</span> <span class="err">"7"</span> <span class="err">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">underscore </span><span class="o">=</span> <span class="s2">"_"</span> <span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">space </span><span class="o">=</span> <span class="s2">" "</span> <span class="p">;</span>
+</span></code></pre></div>
+<h3 id="line-terminators">Line Terminators<a class="headerlink" href="#line-terminators" title="Permanent link">&para;</a></h3>
+<p>A line is terminated by the ASCII Line Feed character (U+000A), the newline. The newline character is significant, as it is used to separate expressions and statements, similar to a semicolon. Like white space it separates tokens, but is significant.</p>
+<h3 id="white-space">White Space<a class="headerlink" href="#white-space" title="Permanent link">&para;</a></h3>
+<p>White space refers to the space character (U+0020), the horizontal tab (U+0009), and the carriage return (U+000D). White space separates tokens and is otherwise insignificant. </p>
+<h3 id="comments">Comments<a class="headerlink" href="#comments" title="Permanent link">&para;</a></h3>
+<p>A line comment begins with two dashes (<code>--</code>) and stops at the end of the line. </p>
+<p>There is no notion of block comments, and Ame will not support block comments because it makes the parsing process more complicated: you must specify delimiter paring, nesting behaviour, and interaction with other tokens. This may be revisited in the future if the pros of adding block comments outweighs the cons. For now, there isn’t a strong enough reason to add them into the language.</p>
+<p>A comment does not begin inside a character, string, or byte literal, nor inside another comment.</p>
+<h3 id="doc-comment">Doc Comment<a class="headerlink" href="#doc-comment" title="Permanent link">&para;</a></h3>
+<p>A doc comment is a special line comment of the form <code>--- text</code>. These comments cannot be nested. They are treated as special tokens and attached directly to AST nodes during parsing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The design for doc comments has NOT been finalized and is subject to change.</p>
+</div>
+<h3 id="tokens">Tokens<a class="headerlink" href="#tokens" title="Permanent link">&para;</a></h3>
+<p>A source file is translated into a sequence of tokens using maximal munch, by repeatedly removing the longest prefix of the remaining input that forms a valid token. Comments, white space and most line terminators (excluding the newline character) are not tokens, and discarded during scanning.</p>
+<p>There are four classes of tokens: identifiers, keywords, punctuation and operators, and literals.</p>
+<h3 id="identifiers">Identifiers<a class="headerlink" href="#identifiers" title="Permanent link">&para;</a></h3>
+<p>An identifier starts with an alphabetic character or an underscore (<code>_</code>), followed by any number of alphanumeric characters or underscores. They are case-sensitive:</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">identifier </span><span class="o">=</span> <span class="p">(</span> <span class="k">alpha </span><span class="p">|</span> <span class="s2">"_"</span> <span class="p">)</span> <span class="p">{</span> <span class="p">(</span> <span class="k">alnum </span><span class="p">|</span> <span class="s2">"_"</span> <span class="p">)</span> <span class="p">}</span> <span class="p">;</span>
+</span></code></pre></div>
+<h3 id="keywords">Keywords<a class="headerlink" href="#keywords" title="Permanent link">&para;</a></h3>
+<p>The following are reserved keywords, and cannot be used as identifiers:</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">True     False     not     and     or</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">fn       let       var     const   return</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">if       then      else    in      do</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">for      while     loop    match   with</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">type     use       self    as </span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">effect   uses      resume</span>
+</span></code></pre></div>
+<p>The built-in types are also reversed:</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">Bool    Byte    Char    Float    Int    String</span>
+</span></code></pre></div>
+<h3 id="operators-and-punctuation">Operators and Punctuation<a class="headerlink" href="#operators-and-punctuation" title="Permanent link">&para;</a></h3>
+<p>Listed below are the following valid operators and punctuation in Ame:</p>
+<table>
+<thead>
+<tr>
+<th>Token(s)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+ - * / %</code></td>
+<td>Arithmetic operators</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>Vertical bar</td>
+</tr>
+<tr>
+<td><code>|&gt;</code></td>
+<td>Pipe operator</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>Definition / binding</td>
+</tr>
+<tr>
+<td><code>:=</code></td>
+<td>Assignment</td>
+</tr>
+<tr>
+<td><code>+=  -= *= /= %=</code></td>
+<td>Assignment compound operators</td>
+</tr>
+<tr>
+<td><code>== != &gt; &gt;= &lt; &lt;= == !=</code></td>
+<td>Comparision operators</td>
+</tr>
+<tr>
+<td><code>-&gt;</code></td>
+<td>Return type</td>
+</tr>
+<tr>
+<td><code>=&gt;</code></td>
+<td>Match arms / lambda</td>
+</tr>
+<tr>
+<td><code>( and )</code></td>
+<td>Function call / declarations and tuple literals</td>
+</tr>
+<tr>
+<td><code>[ and ]</code></td>
+<td>Array literals</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>Separates tuples, array and record elements</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>Name binding patterns</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the language expands, so will the keywords, operators and punctuation.</p>
+</div>
+<h2 id="literals">Literals<a class="headerlink" href="#literals" title="Permanent link">&para;</a></h2>
+<p>A literal represents a fixed value. Ame has 7 types of literals, and they are all defined in the following sections.</p>
+<h3 id="integer-literals">Integer Literals<a class="headerlink" href="#integer-literals" title="Permanent link">&para;</a></h3>
+<p>An integer literal represents a 64-bit integer constant, and can be written in decimal, binary, octal or hexadecimal.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">integer_literal </span><span class="o">=</span> <span class="k">decimal_integer</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>                <span class="p">|</span> <span class="k">hexadecimal_integer</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>                <span class="p">|</span> <span class="k">binary_integer</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>                <span class="p">|</span> <span class="k">octal_integer </span><span class="p">;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">decimal_integer </span><span class="o">=</span> <span class="k">digit </span><span class="p">{</span> <span class="k">digit </span><span class="p">}</span> <span class="p">;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">hexadecimal_integer </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">(</span> <span class="s2">"x"</span> <span class="p">|</span> <span class="s2">"X"</span><span class="p">)</span>  <span class="k">hex_digit </span><span class="p">{</span> <span class="k">hex_digit </span><span class="p">}</span> <span class="p">;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">binary_integer </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">(</span> <span class="s2">"b"</span> <span class="p">|</span> <span class="s2">"B"</span> <span class="p">)</span> <span class="k">binary_digit </span><span class="p">{</span> <span class="k">binary_digit </span><span class="p">}</span> <span class="p">;</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">octal_integer </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">(</span> <span class="s2">"o"</span> <span class="p">|</span> <span class="s2">"O"</span> <span class="p">)</span> <span class="k">octal_digit </span><span class="p">{</span> <span class="k">octal_digit </span><span class="p">}</span> <span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This may change if more integer types are needed in the language. For now, integers will remain 64-bit and signed.</p>
+</div>
+<h3 id="floating-point-literals">Floating-Point Literals<a class="headerlink" href="#floating-point-literals" title="Permanent link">&para;</a></h3>
+<p>A floating-point literal represents a 64-bit real constant written in decimal form. </p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">float_literal </span><span class="o">=</span> <span class="k">decimal_integer </span><span class="s2">"."</span> <span class="k">decimal_integer </span><span class="p">[</span> <span class="k">scientific_notation </span><span class="p">]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>              <span class="p">|</span> <span class="k">decimal_integer scientific_notation </span><span class="p">;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">scientific_notation </span><span class="o">=</span> <span class="p">(</span> <span class="s2">"e"</span> <span class="p">|</span> <span class="s2">"E"</span> <span class="p">)</span> <span class="p">[</span> <span class="s2">"+"</span> <span class="p">|</span> <span class="s2">"-"</span> <span class="p">]</span> <span class="k">decimal_integer </span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="byte-literals">Byte Literals<a class="headerlink" href="#byte-literals" title="Permanent link">&para;</a></h3>
+<p>A byte literal represents an 8-bit unsigned integer. Unlike other languages where a byte literal exposes a raw ASCII byte, a byte literal represents an 8-bit unsigned integer. It is prefixed by the ‘b’ character and a single apostrophe.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">byte_literal </span><span class="o">=</span> <span class="err">“</span><span class="k">b</span><span class="err">’”</span> <span class="k">decimal_integer </span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This literal may be removed in future revisions.</p>
+</div>
+<h3 id="char-literals">Char Literals<a class="headerlink" href="#char-literals" title="Permanent link">&para;</a></h3>
+<p>A char literal is a 32-bit unsigned integer that stores a single character, and occupies 4 bytes of memory. A character is indicated by single quotation marks.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">char_literal </span><span class="o">=</span> <span class="s2">"'"</span> <span class="k">char_element </span><span class="s2">"'"</span> <span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">char_element </span><span class="o">=</span> <span class="k">unicode_no_quote </span><span class="p">|</span> <span class="k">escape_sequence </span><span class="p">;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">unicode_scalar </span><span class="o">=</span> <span class="s2">"\u{0000}"</span> <span class="p">.</span><span class="err">..</span> <span class="err">"\</span><span class="k">u</span><span class="err">{</span><span class="k">D7FF</span><span class="err">}"</span> <span class="err">|</span> <span class="err">"\</span><span class="k">u</span><span class="err">{</span><span class="k">E000</span><span class="err">}"</span> <span class="err">...</span> <span class="err">"\</span><span class="k">u</span><span class="err">{10</span><span class="k">FFFF</span><span class="err">}"</span> <span class="err">;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">unicode_no_quote </span><span class="o">=</span> <span class="k">unicode_scalar - </span><span class="p">(</span> <span class="s2">"'"</span> <span class="p">|</span> <span class="err">“‘“</span> <span class="p">|</span> <span class="s2">"\"</span> <span class="p">|</span> <span class="s2">"\n"</span> <span class="p">|</span> <span class="s2">"\r"</span> <span class="p">)</span>  <span class="p">;</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">escape_sequence </span><span class="o">=</span> <span class="s2">"\"</span> <span class="p">(</span> <span class="k">simple_escape </span><span class="p">|</span> <span class="k">unicode_escape </span><span class="p">)</span> <span class="p">;</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">simple_escape   </span><span class="o">=</span> <span class="s2">"0"</span> <span class="p">|</span> <span class="s2">"n"</span> <span class="p">|</span> <span class="s2">"r"</span> <span class="p">|</span> <span class="s2">"t"</span> <span class="p">|</span> <span class="s2">"\"</span> <span class="p">|</span> <span class="s2">"'"</span> <span class="p">|</span> <span class="s1">'"'</span> <span class="p">;</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">unicode_escape  </span><span class="o">=</span> <span class="s2">"u{"</span> <span class="k">hex_digit </span><span class="p">{</span> <span class="k">hex_digit </span><span class="p">}</span> <span class="s2">"}"</span> <span class="p">;</span>
+</span></code></pre></div>
+<h3 id="string-literals">String Literals<a class="headerlink" href="#string-literals" title="Permanent link">&para;</a></h3>
+<p>A string is an immutable sequence of characters enclosed in double quotation marks.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">string_literal </span><span class="o">=</span> <span class="err">“””</span> <span class="p">{</span> <span class="k">char_element </span><span class="p">}</span> <span class="err">“””</span> <span class="p">;</span>
+</span></code></pre></div>
+<h3 id="bool-literals">Bool Literals<a class="headerlink" href="#bool-literals" title="Permanent link">&para;</a></h3>
+<p>A bool is an integer type that will be either <code>True</code>or <code>False</code>, and occupies 1 byte of memory.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">bool_literal </span><span class="o">=</span> <span class="err">“</span><span class="k">True</span><span class="err">”</span> <span class="p">|</span> <span class="err">“</span><span class="k">False</span><span class="err">”</span> <span class="p">;</span>
+</span></code></pre></div>
+<h3 id="the-unit-literal">The Unit Literal<a class="headerlink" href="#the-unit-literal" title="Permanent link">&para;</a></h3>
+<p>The single value of the unit type, <code>()</code>. </p>
+<p>This value holds no meaningful data and is somewhat similar to void in imperative languages. Unlike void, unit is a first-class type that can be stored, passed as an argument, or used as a type parameter without special rules. It does not represent the absence of an expected value, but rather, the presence of a trivial, empty value.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">unit_literal </span><span class="o">=</span> <span class="err">“</span><span class="p">(</span><span class="err">“</span> <span class="err">“</span><span class="p">)</span><span class="err">”</span> <span class="p">;</span>
+</span></code></pre></div>
+<h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
+<p>A variable is a named value that can be immutable or mutable. A variable declaration, regardless of its type of mutability, binds an identifier to a memory location of a specified or inferred type.</p>
+<p>An <strong>immutable</strong> variable declaration may appear at the module level or within the body of a function. Such a variable declared at the module level has a “single-file scope”. </p>
+<p>It is global in the sense that all functions inside the module have access to the variable. However, other modules cannot access this variable unless exported publicly via the pub keyword.</p>
+<p>A <strong>mutable</strong> variable declaration may only appear within the body of a function. This prevents hidden global state, and makes it easier to control side effects. </p>
+<p>Variables declared in a function body, regardless of their mutability, are local variables. Unlike other languages, a variable must be <em>explicitly initialized</em> with a value at declaration. </p>
+<p>As Ame is a functional-first language, expressions produce values. Having uninitialized variables would make no sense, as the language has no concept of “null”. </p>
+<h3 id="immutable-variables">Immutable Variables<a class="headerlink" href="#immutable-variables" title="Permanent link">&para;</a></h3>
+<p>A let binding, otherwise known as an immutable variable, binds a name to a value. It uses the binding symbol <code>=</code>, and is declared at the module or function level. </p>
+<p>The type does not need to be specified, as the compiler will automatically deduce the type from the assigned value.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">binding_decl </span><span class="o">=</span> <span class="p">(</span><span class="s2">"let"</span> <span class="p">|</span> <span class="err">“</span><span class="k">var</span><span class="err">”</span> <span class="p">|</span> <span class="err">“</span><span class="k">const</span><span class="err">”</span><span class="p">)</span>  <span class="k">identifier </span><span class="p">[</span> <span class="s2">":"</span> <span class="k">type </span><span class="p">]</span> <span class="s2">"="</span> <span class="k">expr </span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="mutable-variables">Mutable Variables<a class="headerlink" href="#mutable-variables" title="Permanent link">&para;</a></h3>
+<p>A mutable variable binds a name to a value, and can be reassigned. Like immutable variables, the type does not need to be specified. </p>
+<p>Reassigning a value is done with the assignment operator symbol <code>:=</code>. Using the binding symbol to reassign an existing mutable variable will result in a compilation error. </p>
+<p>Mutable variables can only be declared at the function level, making it easier to track side effects.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">assignment_expr </span><span class="o">=</span> <span class="k">expr </span><span class="err">“:=”</span> <span class="k">expr </span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="constants">Constants<a class="headerlink" href="#constants" title="Permanent link">&para;</a></h2>
+<p>A constant is similar to an immutable variable, but is determined at compile time. Type annotations are optional; constants are otherwise inferred. </p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">binding_decl </span><span class="o">=</span> <span class="p">(</span><span class="s2">"let"</span> <span class="p">|</span> <span class="err">“</span><span class="k">var</span><span class="err">”</span> <span class="p">|</span> <span class="err">“</span><span class="k">const</span><span class="err">”</span><span class="p">)</span>  <span class="k">identifier </span><span class="p">[</span> <span class="s2">":"</span> <span class="k">type </span><span class="p">]</span> <span class="s2">"="</span> <span class="k">expr </span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A constant doesn’t require type annotations because Ame only has one integer and floating point type, 
+making type inference relatively straightforward. If more integer / floating point types are added, this will be revisited.</p>
+</div>
+<h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
+<p>A type is a classification that defines a set of possible values alongside the operations applicable to those values. </p>
+<p>A type defines a set of possible values an expression or variable can take along with the operations applicable to those values. Types are categorized into the following categories: atomic (scalar), product, sum, collection, function, and generic types.</p>
+<h3 id="atomic-types">Atomic Types<a class="headerlink" href="#atomic-types" title="Permanent link">&para;</a></h3>
+<p>These types are similar to primitive types in other languages. These data types cannot be broken down into smaller component types within the language’s type system. The atomic types are: Int (64-bits), Float (64-bits), Byte (8-bits, unsigned), Char (32-bits), String, Bool, and () (Unit).</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">type </span><span class="o">=</span> <span class="k">atomic_type </span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>     <span class="p">|</span> <span class="k">product_type </span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>     <span class="p">|</span> <span class="k">sum_type</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>     <span class="p">|</span> <span class="k">collection_type</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>     <span class="p">|</span> <span class="k">function_type</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>     <span class="p">|</span> <span class="k">generic_type  </span><span class="p">;</span> 
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="k">atomic_type </span><span class="o">=</span> <span class="s2">"Int"</span> <span class="p">|</span> <span class="s2">"Float"</span> <span class="p">|</span> <span class="s2">"Byte"</span> <span class="p">|</span> <span class="s2">"Char"</span> <span class="p">|</span> <span class="s2">"String"</span> <span class="p">|</span> <span class="s2">"Bool"</span> <span class="p">|</span> <span class="s2">"()"</span>  <span class="p">;</span>
+</span></code></pre></div>
+<h3 id="product-types">Product Types<a class="headerlink" href="#product-types" title="Permanent link">&para;</a></h3>
+<p>A product type is an algebraic data type (ADT) that represents an AND relationship. In Ame, these types are represented as tuples and records.</p>
+<p>A tuple is a fixed-size data structure that stores elements of different data types (heterogeneous) in contiguous memory locations.</p>
+<p>A record is an algebraic data type that defines a composite type. It contains named fields only.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike Haskell and OCaml, members are private by default, and to make them public and available to other modules, the pub keyword should be used.</p>
+</div>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">product_type </span><span class="o">=</span> <span class="k">tuple_type </span><span class="p">|</span> <span class="k">record_type </span><span class="p">;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">tuple_type </span><span class="o">=</span> 
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">record_type </span><span class="err">=</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: Implement the grammar notation.</p>
+</div>
+<h3 id="sum-types">Sum Types<a class="headerlink" href="#sum-types" title="Permanent link">&para;</a></h3>
+<p>A sum type is an algebraic data type that represents an OR relationship. In Ame, this type is represented as a variant. </p>
+<p>A variant is a sum type that can store data through the use of constructors. If a variant has no constructor, it stores no data. If it does, then it stores the data that is defined by the constructor.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">sum_type </span><span class="o">=</span> 
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: Implement the grammar notation.</p>
+</div>
+<h3 id="collection-types">Collection Types<a class="headerlink" href="#collection-types" title="Permanent link">&para;</a></h3>
+<h4 id="array-types">Array Types<a class="headerlink" href="#array-types" title="Permanent link">&para;</a></h4>
+<p>An array type is a dynamic data structure that stores elements of the same data type (homogenous) in contiguous memory locations. </p>
+<p>An array in Ame doesn’t have a fixed size, but you can reserve an amount of space using the <code>reserve()</code> function.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: Implement the grammar notation.</p>
+</div>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>
+</span></code></pre></div>
+<h4 id="map-types">Map Types<a class="headerlink" href="#map-types" title="Permanent link">&para;</a></h4>
+<p>A map type is a generic associative container that stores key-value pairs, where each key of type K is uniquely associated with a value of type V. It provides efficient lookup, insertion, and removal operations based on keys.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: Implement the grammar notation.</p>
+</div>
+<h3 id="function-types">Function Types<a class="headerlink" href="#function-types" title="Permanent link">&para;</a></h3>
+<p>Functions are first-class values in Ame. They can be passed as an argument, returned from a function, and stored in data structures.</p>
+<div class="language-ebnf highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">function_type </span><span class="o">=</span> 
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: Implement the grammar notation.</p>
+</div>
+<h3 id="generic-types">Generic Types<a class="headerlink" href="#generic-types" title="Permanent link">&para;</a></h3>
+<details class="info">
+<summary>This section will be implemented later.</summary>
+<p>The syntax for generics are still being explored. 
+I'm leaning towards Gleam’s <code>()</code> syntax as opposed to the &lt;&gt; syntax. 
+The only issue with the former is that groupings are represented using <code>()</code> already.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Introduction">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Introduction
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../grammar/" class="md-footer__link md-footer__link--next" aria-label="Next: Grammar">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Grammar
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

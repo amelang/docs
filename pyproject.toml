@@ -1,0 +1,12 @@
+[project]
+name = "docs"
+version = "0.1.0"
+description = "The source code for the website for Ame"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "zensical>=0.1.8",
+]
